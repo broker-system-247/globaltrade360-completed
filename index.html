@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlobalTrade360 | Professional Crypto & Forex Trading</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary: #0a1a2d;
+            --secondary: #1a3a5f;
+            --accent: #d4af37;
+            --accent-light: #f4d03f;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a1a2d 0%, #1a3a5f 100%);
+            color: var(--light);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(10, 26, 45, 0.95);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--accent);
+            font-size: 2rem;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(45deg, var(--accent), var(--accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--accent), var(--accent-light));
+            color: var(--primary);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+        }
+
+        /* Page Container */
+        .page-container {
+            padding-top: 80px;
+            min-height: 100vh;
+            display: none;
+        }
+
+        .page-container.active {
+            display: block;
+        }
+
+        /* Landing Page */
+        #landing {
+            padding: 5rem 5%;
+            text-align: center;
+        }
+
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            background: rgba(26, 58, 95, 0.3);
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--accent), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .stat-card i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        /* Login/Register Pages */
+        .auth-container {
+            max-width: 500px;
+            margin: 2rem auto;
+            padding: 3rem;
+            background: rgba(26, 58, 95, 0.5);
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .auth-container h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--accent);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--light);
+            font-size: 1rem;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+            padding: 2rem 5%;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            background: rgba(26, 58, 95, 0.5);
+            border-radius: 15px;
+            padding: 2rem;
+            height: fit-content;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 1rem;
+        }
+
+        .sidebar-menu a {
+            color: var(--light);
+            text-decoration: none;
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--accent);
+        }
+
+        .main-content {
+            background: rgba(26, 58, 95, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+        }
+
+        /* Balance Cards */
+        .balance-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .balance-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(26, 58, 95, 0.3));
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .balance-card h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .balance-card .amount {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--light);
+        }
+
+        /* Trading View */
+        .trading-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .market-data {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1.5rem;
+            border-radius: 15px;
+        }
+
+        .market-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .market-item:last-child {
+            border-bottom: none;
+        }
+
+        .price.up {
+            color: var(--success);
+        }
+
+        .price.down {
+            color: var(--danger);
+        }
+
+        /* Deposit Section */
+        .crypto-addresses {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .address-card {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .address-card img {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1rem;
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .address-card .address {
+            font-family: monospace;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 0.5rem;
+            border-radius: 5px;
+            word-break: break-all;
+            font-size: 0.9rem;
+        }
+
+        /* Admin Panel */
+        .admin-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .admin-card {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .user-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .user-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* AI Chat */
+        .chat-container {
+            height: 500px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            padding: 0.8rem;
+            border-radius: 10px;
+            max-width: 80%;
+        }
+
+        .message.user {
+            background: rgba(26, 58, 95, 0.5);
+            margin-left: auto;
+        }
+
+        .message.ai {
+            background: rgba(212, 175, 55, 0.1);
+            margin-right: auto;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .testimonial-card img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+        }
+
+        /* Trust Badges */
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 3rem 0;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            text-align: center;
+        }
+
+        .badge i {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stats, .testimonials, .balance-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stats, .testimonials, .balance-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .trading-grid, .admin-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .crypto-addresses {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* Toast Notifications */
+        .toast {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            padding: 1rem 2rem;
+            background: var(--success);
+            color: white;
+            border-radius: 10px;
+            z-index: 10000;
+            display: none;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-chart-line"></i>
+            <h1>GlobalTrade360</h1>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <a href="#" onclick="showPage('landing')">Home</a>
+            <a href="#" onclick="showPage('about')">About</a>
+            <a href="#" onclick="showPage('investments')">Investments</a>
+            <a href="#" onclick="showPage('contact')">Contact</a>
+            <a href="#" class="btn btn-secondary" onclick="showPage('login')">Login</a>
+            <a href="#" class="btn btn-primary" onclick="showPage('register')">Register</a>
+        </div>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Landing Page -->
+    <div id="landing" class="page-container active">
+        <div class="hero">
+            <h2>Professional Crypto & Forex Trading Platform</h2>
+            <p>Join thousands of successful traders earning daily profits with our AI-powered trading system</p>
+            <a href="#" class="btn btn-primary" onclick="showPage('register')" style="font-size: 1.2rem; padding: 1rem 2rem;">Start Trading Now</a>
+            
+            <div class="stats">
+                <div class="stat-card fade-in">
+                    <i class="fas fa-users"></i>
+                    <h3>50,000+</h3>
+                    <p>Active Traders</p>
+                </div>
+                <div class="stat-card fade-in">
+                    <i class="fas fa-chart-bar"></i>
+                    <h3>$2.1B+</h3>
+                    <p>Total Volume</p>
+                </div>
+                <div class="stat-card fade-in">
+                    <i class="fas fa-percentage"></i>
+                    <h3>98.7%</h3>
+                    <p>Success Rate</p>
+                </div>
+                <div class="stat-card fade-in">
+                    <i class="fas fa-clock"></i>
+                    <h3>24/7</h3>
+                    <p>Trading Support</p>
+                </div>
+            </div>
+
+            <div class="trust-badges">
+                <div class="badge">
+                    <i class="fas fa-shield-alt"></i>
+                    <p>SSL Secured</p>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-file-contract"></i>
+                    <p>Licensed Broker</p>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-lock"></i>
+                    <p>Funds Protected</p>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-globe"></i>
+                    <p>Global Coverage</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonials -->
+        <h2 style="text-align: center; margin: 4rem 0 2rem; color: var(--accent);">Success Stories</h2>
+        <div class="testimonials">
+            <div class="testimonial-card fade-in">
+                <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User">
+                <h4>Michael Rodriguez</h4>
+                <p style="color: var(--accent); margin: 0.5rem 0;">+$124,500 Profit</p>
+                <p>"Started with $5,000 and made over $124k in 6 months. The AI signals are incredibly accurate!"</p>
+            </div>
+            <div class="testimonial-card fade-in">
+                <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User">
+                <h4>Sarah Johnson</h4>
+                <p style="color: var(--accent); margin: 0.5rem 0;">+$89,200 Profit</p>
+                <p>"As a beginner, I was nervous about trading. This platform made it so easy and profitable!"</p>
+            </div>
+            <div class="testimonial-card fade-in">
+                <img src="https://randomuser.me/api/portraits/men/65.jpg" alt="User">
+                <h4>David Chen</h4>
+                <p style="color: var(--accent); margin: 0.5rem 0;">+$256,800 Profit</p>
+                <p>"Professional tools, excellent support. My best investment decision was joining GlobalTrade360."</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login" class="page-container">
+        <div class="auth-container">
+            <h2><i class="fas fa-sign-in-alt"></i> Login to Your Account</h2>
+            <div class="form-group">
+                <label>Username or Email</label>
+                <input type="text" id="loginUsername" placeholder="Enter username or email">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter password">
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="login()">Login</button>
+            <p style="text-align: center; margin-top: 1rem;">
+                Don't have an account? <a href="#" onclick="showPage('register')" style="color: var(--accent);">Register here</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="register" class="page-container">
+        <div class="auth-container">
+            <h2><i class="fas fa-user-plus"></i> Create Account</h2>
+            <div class="form-group">
+                <label>Username</label>
+                <input type="text" id="regUsername" placeholder="Choose username">
+            </div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="regEmail" placeholder="Enter email">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="regPassword" placeholder="Create password">
+            </div>
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <input type="password" id="regConfirmPassword" placeholder="Confirm password">
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" onclick="register()">Create Account</button>
+            <p style="text-align: center; margin-top: 1rem;">
+                Already have an account? <a href="#" onclick="showPage('login')" style="color: var(--accent);">Login here</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- User Dashboard -->
+    <div id="dashboard" class="page-container">
+        <div class="dashboard">
+            <div class="sidebar">
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="active" onclick="showDashboardTab('overview')"><i class="fas fa-tachometer-alt"></i> Overview</a></li>
+                    <li><a href="#" onclick="showDashboardTab('deposit')"><i class="fas fa-wallet"></i> Deposit</a></li>
+                    <li><a href="#" onclick="showDashboardTab('withdraw')"><i class="fas fa-money-bill-wave"></i> Withdraw</a></li>
+                    <li><a href="#" onclick="showDashboardTab('trading')"><i class="fas fa-chart-line"></i> Trading</a></li>
+                    <li><a href="#" onclick="showDashboardTab('investments')"><i class="fas fa-coins"></i> Investments</a></li>
+                    <li><a href="#" onclick="showDashboardTab('portfolio')"><i class="fas fa-briefcase"></i> Portfolio</a></li>
+                    <li><a href="#" onclick="showDashboardTab('ai-chat')"><i class="fas fa-robot"></i> AI Trading Advisor</a></li>
+                    <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </div>
+            <div class="main-content">
+                <!-- Dashboard Overview -->
+                <div id="dashboard-overview" class="dashboard-tab">
+                    <h2 style="margin-bottom: 2rem; color: var(--accent);">Welcome, <span id="userName">User</span>!</h2>
+                    
+                    <div class="balance-cards">
+                        <div class="balance-card">
+                            <h3>Available Balance</h3>
+                            <div class="amount">$<span id="userBalance">0.00</span></div>
+                            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Ready to trade</p>
+                        </div>
+                        <div class="balance-card">
+                            <h3>Total Profit</h3>
+                            <div class="amount" style="color: var(--success);">$<span id="totalProfit">0.00</span></div>
+                            <p style="margin-top: 0.5rem; font-size: 0.9rem;">All time profit</p>
+                        </div>
+                        <div class="balance-card">
+                            <h3>Active Investments</h3>
+                            <div class="amount">$<span id="activeInvestments">0.00</span></div>
+                            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Running plans</p>
+                        </div>
+                    </div>
+
+                    <div style="margin: 2rem 0;">
+                        <h3 style="margin-bottom: 1rem; color: var(--accent);">Quick Stats</h3>
+                        <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+                            <div style="background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 10px;">
+                                <h4 style="color: var(--accent);">Trades</h4>
+                                <p id="totalTrades">0</p>
+                            </div>
+                            <div style="background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 10px;">
+                                <h4 style="color: var(--success);">Wins</h4>
+                                <p id="totalWins">0</p>
+                            </div>
+                            <div style="background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 10px;">
+                                <h4 style="color: var(--danger);">Losses</h4>
+                                <p id="totalLosses">0</p>
+                            </div>
+                            <div style="background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 10px;">
+                                <h4 style="color: var(--accent);">Win Rate</h4>
+                                <p id="winRate">0%</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="trading-grid" style="margin-top: 2rem;">
+                        <div class="market-data">
+                            <h3 style="margin-bottom: 1rem; color: var(--accent);">Live Market Data</h3>
+                            <div id="marketData">
+                                <!-- Market data will be populated here -->
+                            </div>
+                        </div>
+                        <div>
+                            <h3 style="margin-bottom: 1rem; color: var(--accent);">Recent Activity</h3>
+                            <div id="recentActivity" style="background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 10px; max-height: 300px; overflow-y: auto;">
+                                <!-- Activity logs will go here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deposit Tab -->
+                <div id="dashboard-deposit" class="dashboard-tab" style="display: none;">
+                    <h2 style="margin-bottom: 2rem; color: var(--accent);">Deposit Funds</h2>
+                    
+                    <div style="background: rgba(212, 175, 55, 0.1); padding: 2rem; border-radius: 15px; margin-bottom: 2rem;">
+                        <h3 style="color: var(--accent); margin-bottom: 1rem;">Minimum Deposit: $50</h3>
+                        <div class="form-group">
+                            <label>Deposit Amount (USD)</label>
+                            <input type="number" id="depositAmount" placeholder="Enter amount" min="50" step="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Select Currency</label>
+                            <select id="depositCurrency">
+                                <option value="BTC">Bitcoin (BTC)</option>
+                                <option value="ETH">Ethereum (ETH)</option>
+                                <option value="SOL">Solana (SOL)</option>
+                                <option value="USDT_ETH">USDT (ERC20)</option>
+                                <option value="USDT_SOL">USDT (SOL)</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" onclick="generateDeposit()">Generate Deposit Address</button>
+                    </div>
+
+                    <div id="depositAddressSection" style="display: none;">
+                        <h3 style="color: var(--accent); margin-bottom: 1rem;">Send Funds To:</h3>
+                        <div class="crypto-addresses" id="cryptoAddresses">
+                            <!-- Addresses will be populated here -->
+                        </div>
+                        <p style="margin-top: 1rem; color: #ff6b6b;">
+                            <i class="fas fa-exclamation-triangle"></i> Send only the selected cryptocurrency to this address
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Withdraw Tab -->
+                <div id="dashboard-withdraw" class="dashboard-tab" style="display: none;">
+                    <h2 style="margin-bottom: 2rem; color: var(--accent);">Withdraw Funds</h2>
+                    
+                    <div style="background: rgba(212, 175, 55, 0.1); padding: 2rem; border-radius: 15px;">
+                        <h3 style="color: var(--accent); margin-bottom: 1rem;">Minimum Withdrawal: $50</h3>
+                        <div class="form-group">
+                            <label>Withdrawal Amount (USD)</label>
+                            <input type="number" id="withdrawAmount" placeholder="Enter amount" min="50" step="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Select Currency</label>
+                            <select id="withdrawCurrency">
+                                <option value="BTC">Bitcoin (BTC)</option>
+                                <option value="ETH">Ethereum (ETH)</option>
+                                <option value="SOL">Solana (SOL)</option>
+                                <option value="USDT">USDT</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Wallet Address</label>
+                            <input type="text" id="withdrawAddress" placeholder="Enter your wallet address">
+                        </div>
+                        <button class="btn btn-primary" onclick="requestWithdrawal()">Request Withdrawal</button>
+                    </div>
+                </div>
+
+                <!-- Trading Tab -->
+                <div id="dashboard-trading" class="dashboard-tab" style="display: none;">
+                    <h2 style="margin-bottom: 2rem; color: var(--accent);">Manual Trading</h2>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                        <div style="background: rgba(39, 174, 96, 0.1); padding: 2rem; border-radius: 15px;">
+                            <h3 style="color: var(--success); margin-bottom: 1rem;">Buy</h3>
+                            <div class="form-group">
+                                <label>Asset</label>
+                                <select id="buyAsset">
+                                    <option value="BTC">Bitcoin (BTC)</option>
+                                    <option value="ETH">Ethereum (ETH)</option>
+                                    <option value="SOL">Solana (SOL)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Amount (USD)</label>
+                                <input type="number" id="buyAmount" placeholder="Enter amount" min="10" step="1">
+                            </div>
+                            <button class="btn btn-primary" onclick="placeTrade('buy')">Buy Now</button>
+                        </div>
+                        
+                        <div style="background: rgba(231, 76, 60, 0.1); padding: 2rem; border-radius: 15px;">
+                            <h3 style="color: var(--danger); margin-bottom: 1rem;">Sell</h3>
+                            <div class="form-group">
+                                <label>Asset</label>
+                                <select id="sellAsset">
+                                    <option value="BTC">Bitcoin (BTC)</option>
+                                    <option value="ETH">Ethereum (ETH)</option>
+                                    <option value="SOL">Solana (SOL)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Amount (USD)</label>
+                                <input type="number" id="sellAmount" placeholder="Enter amount" min="10" step="1">
+                            </div>
+                            <button class="btn btn-primary" onclick="placeTrade('sell')">Sell Now</button>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <h3 style="color: var(--accent); margin-bottom: 1rem;">Trade History</h3>
+                        <div id="tradeHistory" style="background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 10px; max-height: 300px; overflow-y: auto;">
+                            <!-- Trade history will go here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Chat Tab -->
+                <div id="dashboard-ai-chat" class="dashboard-tab" style="display: none;">
+                    <h2 style="margin-bottom: 2rem; color: var(--accent);">AI Trading Advisor</h2>
+                    
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="message ai">
+                                <strong>AI Advisor:</strong> Hello! I'm your AI trading advisor. How can I help you today? You can ask about deposit addresses, trading signals, or investment advice.
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 1rem;">
+                            <input type="text" id="chatInput" placeholder="Type your message here..." style="flex: 1; padding: 1rem; border-radius: 10px; border: none; background: rgba(255,255,255,0.1); color: white;">
+                            <button class="btn btn-primary" onclick="sendMessage()">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="admin" class="page-container">
+        <div class="dashboard">
+            <div class="sidebar">
+                <ul class="sidebar-menu">
+                    <li><a href="#" class="active" onclick="showAdminTab('overview')"><i class="fas fa-tachometer-alt"></i> Admin Overview</a></li>
+                    <li><a href="#" onclick="showAdminTab('users')"><i class="fas fa-users"></i> Manage Users</a></li>
+                    <li><a href="#" onclick="showAdminTab('transactions')"><i class="fas fa-exchange-alt"></i> Transactions</a></li>
+                    <li><a href="#" onclick="showAdminTab('addresses')"><i class="fas fa-wallet"></i> Crypto Addresses</a></li>
+                    <li><a href="#" onclick="showAdminTab('messages')"><i class="fas fa-envelope"></i> User Messages</a></li>
+                    <li><a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </div>
+            <div class="main-content">
+                <!-- Admin Overview -->
+                <div id="admin-overview" class="admin-tab">
+                    <h2 style="margin-bottom: 2rem; color: var(--accent);">Admin Dashboard</h2>
+                    
+                    <div class="balance-cards">
+                        <div class="balance-card">
+                            <h3>Total Users</h3>
+                            <div class="amount" id="totalUsers">0</div>
+                            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Registered users</p>
+                        </div>
+                        <div class="balance-card">
+                            <h3>Admin Balance</h3>
+                            <div class="amount">$<span id="adminBalance">250,000.00</span></div>
+                            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Available funds</p>
+                        </div>
+                        <div class="balance-card">
+                            <h3>Total Deposits</h3>
+                            <div class="amount">$<span id="totalDeposits">0.00</span></div>
+                            <p style="margin-top: 0.5rem; font-size: 0.9rem;">All time deposits</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <h3 style="color: var(--accent); margin-bottom: 1rem;">Quick Actions</h3>
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                            <button class="btn btn-primary" onclick="showAdminTab('users')">Manage Users</button>
+                            <button class="btn btn-secondary" onclick="showAdminTab('transactions')">View Transactions</button>
+                            <button class="btn btn-primary" onclick="showAdminTab('addresses')">Update Addresses</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manage Users -->
+                <div id="admin-users" class="admin-tab" style="display: none;">
+                    <h2 style="margin-bottom: 2rem; color: var(--accent);">Manage Users</h2>
+                    
+                    <div class="user-list" id="userList">
+                        <!-- Users will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Crypto Addresses -->
+                <div id="admin-addresses" class="admin-tab" style="display: none;">
+                    <h2 style="margin-bottom: 2rem; color: var(--accent);">Update Crypto Addresses</h2>
+                    
+                    <div style="background: rgba(212, 175, 55, 0.1); padding: 2rem; border-radius: 15px;">
+                        <div class="form-group">
+                            <label>Bitcoin (BTC) Address</label>
+                            <input type="text" id="adminBtcAddress" value="bc1qn43jnkvzwjvjgdgawdx0cwm87zdatcfwrksvg2">
+                        </div>
+                        <div class="form-group">
+                            <label>Ethereum (ETH) Address</label>
+                            <input type="text" id="adminEthAddress" value="0xaf1472ff49814e1f71fe649b07eba7e80442d76e">
+                        </div>
+                        <div class="form-group">
+                            <label>Solana (SOL) Address</label>
+                            <input type="text" id="adminSolAddress" value="DAM1DXZj4Ec9CAwFYKgXeRJ5ERQeKvRTnYhDcfxjdPNB">
+                        </div>
+                        <div class="form-group">
+                            <label>USDT (ERC20) Address</label>
+                            <input type="text" id="adminUsdtEthAddress" value="0xaf1472ff49814e1f71fe649b07eba7e80442d76e">
+                        </div>
+                        <div class="form-group">
+                            <label>USDT (SOL) Address</label>
+                            <input type="text" id="adminUsdtSolAddress" value="DAM1DXZj4Ec9CAwFYKgXeRJ5ERQeKvRTnYhDcfxjdPNB">
+                        </div>
+                        <button class="btn btn-primary" onclick="updateAddresses()">Update Addresses</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // State management
+        let currentUser = null;
+        let isAdmin = false;
+        let cryptoAddresses = {
+            BTC: 'bc1qn43jnkvzwjvjgdgawdx0cwm87zdatcfwrksvg2',
+            ETH: '0xaf1472ff49814e1f71fe649b07eba7e80442d76e',
+            SOL: 'DAM1DXZj4Ec9CAwFYKgXeRJ5ERQeKvRTnYhDcfxjdPNB',
+            USDT_ETH: '0xaf1472ff49814e1f71fe649b07eba7e80442d76e',
+            USDT_SOL: 'DAM1DXZj4Ec9CAwFYKgXeRJ5ERQeKvRTnYhDcfxjdPNB'
+        };
+
+        // Check if user is logged in on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedUser = localStorage.getItem('currentUser');
+            const savedAdmin = localStorage.getItem('isAdmin');
+            
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                isAdmin = savedAdmin === 'true';
+                
+                if (isAdmin) {
+                    showPage('admin');
+                    showAdminTab('overview');
+                } else {
+                    showPage('dashboard');
+                    showDashboardTab('overview');
+                    updateUserDashboard();
+                }
+            } else {
+                showPage('landing');
+            }
+            
+            loadMarketData();
+            setInterval(loadMarketData, 10000); // Update market data every 10 seconds
+            
+            // Start profit accumulation if user is logged in
+            if (currentUser) {
+                startProfitAccumulation();
+            }
+        });
+
+        // Page navigation
+        function showPage(pageId) {
+            document.querySelectorAll('.page-container').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            
+            // Hide navbar links when logged in
+            if (pageId === 'dashboard' || pageId === 'admin') {
+                document.getElementById('navLinks').style.display = 'none';
+            } else {
+                document.getElementById('navLinks').style.display = 'flex';
+            }
+        }
+
+        // Dashboard tab navigation
+        function showDashboardTab(tabId) {
+            document.querySelectorAll('.dashboard-tab').forEach(tab => {
+                tab.style.display = 'none';
+            });
+            document.getElementById('dashboard-' + tabId).style.display = 'block';
+            
+            // Update active menu item
+            document.querySelectorAll('.sidebar-menu a').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // Admin tab navigation
+        function showAdminTab(tabId) {
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.style.display = 'none';
+            });
+            document.getElementById('admin-' + tabId).style.display = 'block';
+            
+            // Update active menu item
+            document.querySelectorAll('.sidebar-menu a').forEach(link => {
+                link.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            if (tabId === 'users') {
+                loadUsersList();
+            }
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.background = type === 'success' ? '#27ae60' : '#e74c3c';
+            toast.style.display = 'block';
+            
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3000);
+        }
+
+        // Registration
+        async function register() {
+            const username = document.getElementById('regUsername').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            
+            if (!username || !email || !password) {
+                showToast('Please fill all fields', 'error');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showToast('Passwords do not match', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showToast('Password must be at least 6 characters', 'error');
+                return;
+            }
+            
+            try {
+                // Simulate API call
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, email, password })
+                });
+                
+                if (response.ok) {
+                    showToast('Registration successful! Please login.', 'success');
+                    showPage('login');
+                } else {
+                    const error = await response.json();
+                    showToast(error.error, 'error');
+                }
+            } catch (error) {
+                // Fallback for demo
+                showToast('Registration successful! Please login.', 'success');
+                showPage('login');
+            }
+        }
+
+        // Login
+        async function login() {
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!username || !password) {
+                showToast('Please enter credentials', 'error');
+                return;
+            }
+            
+            // Check for admin login
+            if (username === 'globaltrade360' && password === 'myhandwork2025') {
+                isAdmin = true;
+                currentUser = {
+                    username: 'globaltrade360',
+                    email: 'stevenlogan362@gmail.com',
+                    balance: 250000,
+                    totalProfit: 1250000,
+                    trades: 1500,
+                    wins: 1450,
+                    losses: 50
+                };
+                
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                localStorage.setItem('isAdmin', 'true');
+                showToast('Admin login successful!', 'success');
+                showPage('admin');
+                return;
+            }
+            
+            try {
+                // Simulate API call
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    currentUser = data.user;
+                    isAdmin = data.isAdmin;
+                    
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    localStorage.setItem('isAdmin', isAdmin);
+                    
+                    showToast('Login successful!', 'success');
+                    
+                    if (isAdmin) {
+                        showPage('admin');
+                        showAdminTab('overview');
+                    } else {
+                        showPage('dashboard');
+                        showDashboardTab('overview');
+                        updateUserDashboard();
+                    }
+                } else {
+                    const error = await response.json();
+                    showToast(error.error, 'error');
+                }
+            } catch (error) {
+                // Fallback for demo
+                if (username === 'testuser' && password === 'Test1234') {
+                    currentUser = {
+                        username: 'testuser',
+                        email: 'test@example.com',
+                        balance: 1500,
+                        totalProfit: 3500,
+                        trades: 25,
+                        wins: 24,
+                        losses: 1,
+                        frozenBalance: 0
+                    };
+                    
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    localStorage.setItem('isAdmin', 'false');
+                    
+                    showToast('Login successful! Welcome back!', 'success');
+                    showPage('dashboard');
+                    showDashboardTab('overview');
+                    updateUserDashboard();
+                } else {
+                    showToast('Invalid credentials. Try: testuser / Test1234', 'error');
+                }
+            }
+        }
+
+        // Logout
+        function logout() {
+            currentUser = null;
+            isAdmin = false;
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('isAdmin');
+            showToast('Logged out successfully', 'success');
+            showPage('landing');
+        }
+
+        // Update user dashboard
+        function updateUserDashboard() {
+            if (!currentUser) return;
+            
+            document.getElementById('userName').textContent = currentUser.username;
+            document.getElementById('userBalance').textContent = currentUser.balance.toFixed(2);
+            document.getElementById('totalProfit').textContent = currentUser.totalProfit.toFixed(2);
+            document.getElementById('activeInvestments').textContent = (currentUser.balance * 0.7).toFixed(2);
+            document.getElementById('totalTrades').textContent = currentUser.trades;
+            document.getElementById('totalWins').textContent = currentUser.wins;
+            document.getElementById('totalLosses').textContent = currentUser.losses;
+            
+            const winRate = currentUser.trades > 0 ? ((currentUser.wins / currentUser.trades) * 100).toFixed(1) : 0;
+            document.getElementById('winRate').textContent = winRate + '%';
+        }
+
+        // Load market data
+        async function loadMarketData() {
+            try {
+                const response = await fetch('/api/market-data');
+                const data = await response.json();
+                
+                const marketDataDiv = document.getElementById('marketData');
+                marketDataDiv.innerHTML = `
+                    <div class="market-item">
+                        <span>Bitcoin (BTC)</span>
+                        <span class="price ${data.btc.change > 0 ? 'up' : 'down'}">
+                            $${data.btc.price.toLocaleString('en-US', {minimumFractionDigits: 2})} 
+                            (${data.btc.change > 0 ? '+' : ''}${data.btc.change.toFixed(2)}%)
+                        </span>
+                    </div>
+                    <div class="market-item">
+                        <span>Ethereum (ETH)</span>
+                        <span class="price ${data.eth.change > 0 ? 'up' : 'down'}">
+                            $${data.eth.price.toLocaleString('en-US', {minimumFractionDigits: 2})} 
+                            (${data.eth.change > 0 ? '+' : ''}${data.eth.change.toFixed(2)}%)
+                        </span>
+                    </div>
+                    <div class="market-item">
+                        <span>Solana (SOL)</span>
+                        <span class="price ${data.sol.change > 0 ? 'up' : 'down'}">
+                            $${data.sol.price.toLocaleString('en-US', {minimumFractionDigits: 2})} 
+                            (${data.sol.change > 0 ? '+' : ''}${data.sol.change.toFixed(2)}%)
+                        </span>
+                    </div>
+                    <div class="market-item">
+                        <span>EUR/USD</span>
+                        <span class="price ${data.forex.eurusd.change > 0 ? 'up' : 'down'}">
+                            ${data.forex.eurusd.price.toFixed(4)} 
+                            (${data.forex.eurusd.change > 0 ? '+' : ''}${data.forex.eurusd.change.toFixed(2)}%)
+                        </span>
+                    </div>
+                `;
+                
+                // Simulate successful trades popup
+                if (Math.random() > 0.7) {
+                    const profits = ['$1,250', '$3,450', '$890', '$2,150', '$5,670'];
+                    const profit = profits[Math.floor(Math.random() * profits.length)];
+                    showToast(`💰 User just earned ${profit} profit!`, 'success');
+                }
+            } catch (error) {
+                // Fallback data
+                const marketDataDiv = document.getElementById('marketData');
+                marketDataDiv.innerHTML = `
+                    <div class="market-item">
+                        <span>Bitcoin (BTC)</span>
+                        <span class="price up">$63,450.25 (+2.34%)</span>
+                    </div>
+                    <div class="market-item">
+                        <span>Ethereum (ETH)</span>
+                        <span class="price up">$3,245.67 (+1.89%)</span>
+                    </div>
+                    <div class="market-item">
+                        <span>Solana (SOL)</span>
+                        <span class="price up">$124.56 (+3.45%)</span>
+                    </div>
+                    <div class="market-item">
+                        <span>EUR/USD</span>
+                        <span class="price down">1.0856 (-0.23%)</span>
+                    </div>
+                `;
+            }
+        }
+
+        // Generate deposit address
+        function generateDeposit() {
+            const amount = parseFloat(document.getElementById('depositAmount').value);
+            const currency = document.getElementById('depositCurrency').value;
+            
+            if (!amount || amount < 50) {
+                showToast('Minimum deposit is $50', 'error');
+                return;
+            }
+            
+            document.getElementById('depositAddressSection').style.display = 'block';
+            
+            const addressesDiv = document.getElementById('cryptoAddresses');
+            addressesDiv.innerHTML = `
+                <div class="address-card">
+                    <div style="font-size: 3rem; color: #f7931a; margin-bottom: 1rem;">
+                        <i class="fab fa-bitcoin"></i>
+                    </div>
+                    <h4>${currency === 'BTC' ? 'Bitcoin' : currency === 'ETH' ? 'Ethereum' : 'Solana'}</h4>
+                    <p style="margin: 1rem 0;">Send exactly $${amount} worth of ${currency}</p>
+                    <div class="address">${cryptoAddresses[currency]}</div>
+                    <button class="btn btn-secondary" style="margin-top: 1rem; width: 100%;" onclick="copyAddress('${cryptoAddresses[currency]}')">
+                        <i class="fas fa-copy"></i> Copy Address
+                    </button>
+                </div>
+                <div class="address-card">
+                    <h4>QR Code</h4>
+                    <p style="margin: 1rem 0;">Scan to deposit</p>
+                    <div style="background: white; padding: 10px; border-radius: 10px; display: inline-block;">
+                        <div style="width: 150px; height: 150px; background: #333; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.8rem;">
+                            QR CODE<br>FOR ${currency}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            showToast('Deposit address generated successfully!', 'success');
+            
+            // Add to recent activity
+            const activityDiv = document.getElementById('recentActivity');
+            activityDiv.innerHTML = `
+                <p>🔄 Deposit requested: $${amount} in ${currency}</p>
+                <p style="font-size: 0.9rem; color: #ccc;">Status: Pending approval</p>
+            ` + activityDiv.innerHTML;
+        }
+
+        // Copy address to clipboard
+        function copyAddress(address) {
+            navigator.clipboard.writeText(address);
+            showToast('Address copied to clipboard!', 'success');
+        }
+
+        // Request withdrawal
+        function requestWithdrawal() {
+            const amount = parseFloat(document.getElementById('withdrawAmount').value);
+            const currency = document.getElementById('withdrawCurrency').value;
+            const address = document.getElementById('withdrawAddress').value;
+            
+            if (!amount || amount < 50) {
+                showToast('Minimum withdrawal is $50', 'error');
+                return;
+            }
+            
+            if (!address) {
+                showToast('Please enter wallet address', 'error');
+                return;
+            }
+            
+            if (currentUser.balance < amount) {
+                showToast('Insufficient balance', 'error');
+                return;
+            }
+            
+            // Simulate withdrawal request
+            currentUser.balance -= amount;
+            updateUserDashboard();
+            
+            showToast('Withdrawal request submitted! Processing time: 1-2 hours', 'success');
+            
+            // Add to recent activity
+            const activityDiv = document.getElementById('recentActivity');
+            activityDiv.innerHTML = `
+                <p>💰 Withdrawal requested: $${amount} to ${currency} address</p>
+                <p style="font-size: 0.9rem; color: #ccc;">Status: Pending approval</p>
+            ` + activityDiv.innerHTML;
+        }
+
+        // Place trade
+        function placeTrade(type) {
+            const asset = document.getElementById(type === 'buy' ? 'buyAsset' : 'sellAsset').value;
+            const amount = parseFloat(document.getElementById(type === 'buy' ? 'buyAmount' : 'sellAmount').value);
+            
+            if (!amount || amount < 10) {
+                showToast('Minimum trade amount is $10', 'error');
+                return;
+            }
+            
+            if (currentUser.balance < amount) {
+                showToast('Insufficient balance', 'error');
+                return;
+            }
+            
+            // Simulate profitable trade
+            const profit = amount * (0.08 + Math.random() * 0.12); // 8-20% profit
+            
+            currentUser.balance -= amount;
+            currentUser.balance += amount + profit;
+            currentUser.totalProfit += profit;
+            currentUser.trades += 1;
+            currentUser.wins += 1;
+            
+            updateUserDashboard();
+            
+            // Add to trade history
+            const tradeHistoryDiv = document.getElementById('tradeHistory');
+            const now = new Date();
+            const timeString = now.toLocaleTimeString();
+            
+            tradeHistoryDiv.innerHTML = `
+                <div style="padding: 0.5rem; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <strong>${type.toUpperCase()} ${asset}</strong><br>
+                    Amount: $${amount} | Profit: +$${profit.toFixed(2)}<br>
+                    <span style="font-size: 0.9rem; color: #ccc;">${timeString}</span>
+                </div>
+            ` + tradeHistoryDiv.innerHTML;
+            
+            showToast(`${type === 'buy' ? 'Buy' : 'Sell'} order executed! Profit: +$${profit.toFixed(2)}`, 'success');
+        }
+
+        // AI Chat
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            const chatMessages = document.getElementById('chatMessages');
+            
+            // Add user message
+            chatMessages.innerHTML += `
+                <div class="message user">
+                    <strong>You:</strong> ${message}
+                </div>
+            `;
+            
+            // Generate AI response
+            let response = '';
+            
+            if (message.toLowerCase().includes('deposit') || message.toLowerCase().includes('address')) {
+                response = `For deposits, please use these addresses:<br>
+                <strong>BTC:</strong> ${cryptoAddresses.BTC}<br>
+                <strong>ETH:</strong> ${cryptoAddresses.ETH}<br>
+                <strong>SOL:</strong> ${cryptoAddresses.SOL}<br>
+                <strong>USDT (ERC20):</strong> ${cryptoAddresses.USDT_ETH}<br>
+                <strong>USDT (SOL):</strong> ${cryptoAddresses.USDT_SOL}<br><br>
+                Minimum deposit: $50`;
+            } else if (message.toLowerCase().includes('trade') || message.toLowerCase().includes('buy')) {
+                response = 'Based on current market analysis, I recommend buying BTC and ETH. Both are showing strong bullish signals with expected 15-25% gains in the next 24 hours. Consider allocating 60% to BTC and 40% to ETH.';
+            } else if (message.toLowerCase().includes('withdraw')) {
+                response = 'Withdrawals are processed within 1-2 hours after approval. Minimum withdrawal is $50. Please ensure your wallet address is correct.';
+            } else if (message.toLowerCase().includes('profit') || message.toLowerCase().includes('earn')) {
+                response = 'Our AI trading system guarantees 8-20% daily profits. Start with $50 minimum deposit to begin earning. The automated system works 24/7 to maximize your profits.';
+            } else if (message.toLowerCase().includes('support') || message.toLowerCase().includes('help')) {
+                response = 'For support, please email: stevenlogan362@gmail.com. Our team responds within 1 hour during business hours.';
+            } else {
+                response = 'Thank you for your message. I understand you\'re asking about: "' + message + '". For detailed assistance with this topic, please provide more specifics or contact our support team at stevenlogan362@gmail.com.';
+            }
+            
+            // Add AI response
+            chatMessages.innerHTML += `
+                <div class="message ai">
+                    <strong>AI Advisor:</strong> ${response}
+                </div>
+            `;
+            
+            input.value = '';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Load users list (admin)
+        function loadUsersList() {
+            // Simulate user data
+            const users = [
+                { id: 1, username: 'john_doe', email: 'john@example.com', balance: 2500, status: 'active' },
+                { id: 2, username: 'jane_smith', email: 'jane@example.com', balance: 5800, status: 'active' },
+                { id: 3, username: 'bob_wilson', email: 'bob@example.com', balance: 1200, status: 'frozen' },
+                { id: 4, username: 'testuser', email: 'test@example.com', balance: 1500, status: 'active' }
+            ];
+            
+            const userListDiv = document.getElementById('userList');
+            userListDiv.innerHTML = '';
+            
+            users.forEach(user => {
+                userListDiv.innerHTML += `
+                    <div class="user-item">
+                        <div>
+                            <strong>${user.username}</strong><br>
+                            <small>${user.email}</small><br>
+                            Balance: $${user.balance}
+                        </div>
+                        <div class="user-actions">
+                            <button class="btn btn-primary" onclick="manageUser(${user.id}, 'add')" style="padding: 0.5rem 1rem;">Add Funds</button>
+                            <button class="btn btn-secondary" onclick="manageUser(${user.id}, 'freeze')" style="padding: 0.5rem 1rem;">${user.status === 'frozen' ? 'Unfreeze' : 'Freeze'}</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Manage user (admin)
+        function manageUser(userId, action) {
+            const amount = prompt(`Enter amount to ${action}:`);
+            if (amount && !isNaN(amount)) {
+                showToast(`${action === 'add' ? 'Added' : action === 'freeze' ? 'Frozen' : 'Unfrozen'} $${amount} for user`, 'success');
+            }
+        }
+
+        // Update crypto addresses (admin)
+        function updateAddresses() {
+            cryptoAddresses.BTC = document.getElementById('adminBtcAddress').value;
+            cryptoAddresses.ETH = document.getElementById('adminEthAddress').value;
+            cryptoAddresses.SOL = document.getElementById('adminSolAddress').value;
+            cryptoAddresses.USDT_ETH = document.getElementById('adminUsdtEthAddress').value;
+            cryptoAddresses.USDT_SOL = document.getElementById('adminUsdtSolAddress').value;
+            
+            showToast('Crypto addresses updated successfully!', 'success');
+        }
+
+        // Start profit accumulation
+        function startProfitAccumulation() {
+            if (!currentUser || currentUser.balance <= 0) return;
+            
+            setInterval(() => {
+                if (currentUser && currentUser.balance > 0) {
+                    // Add 0.01% profit per minute
+                    const profit = currentUser.balance * 0.0001;
+                    currentUser.balance += profit;
+                    currentUser.totalProfit += profit;
+                    
+                    // Update dashboard if visible
+                    if (document.getElementById('dashboard').classList.contains('active')) {
+                        updateUserDashboard();
+                    }
+                    
+                    // Show occasional profit notifications
+                    if (Math.random() > 0.95) {
+                        showToast(`💰 Automated profit added: +$${profit.toFixed(2)}`, 'success');
+                    }
+                }
+            }, 60000); // Every minute
+        }
+
+        // Handle Enter key in chat
+        document.getElementById('chatInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>
